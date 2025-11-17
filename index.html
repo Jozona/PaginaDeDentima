@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="Imagenes/dentimaIco.png" />
+    <title>Dentima Especialistas</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #dcf2ff;
+        color: #333;
+      }
+
+      /* Header */
+      header {
+        background: linear-gradient(135deg, #3cb0c9 0%, #2a8fa3 100%);
+        padding: 1rem 0;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      nav {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 2rem;
+      }
+
+      .logo-img {
+        max-height: 80px;
+        width: auto;
+        height: auto;
+      }
+
+      .logo:hover .logo-img {
+        transform: scale(1.05);
+      }
+
+      .menu {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .menu > li {
+        position: relative;
+      }
+
+      .menu a {
+        color: white;
+        text-decoration: none;
+        font-size: 1.1rem;
+        padding: 0.5rem 1rem;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+        display: block;
+      }
+
+      .menu > li > a:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+      }
+
+      /* Dropdown Menu */
+      .dropdown {
+        position: relative;
+      }
+
+      .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: white;
+        min-width: 250px;
+        border-radius: 8px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: all 0.3s ease;
+        margin-top: 0.5rem;
+        overflow: hidden;
+      }
+
+      .dropdown:hover .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .dropdown-menu li {
+        border-bottom: 1px solid #f0f0f0;
+      }
+
+      .dropdown-menu li:last-child {
+        border-bottom: none;
+      }
+
+      .dropdown-menu a {
+        color: #333;
+        padding: 0.8rem 1.5rem;
+        transition: all 0.3s ease;
+      }
+
+      .dropdown-menu a:hover {
+        background-color: #dcf2ff;
+        color: #3cb0c9;
+        padding-left: 2rem;
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 5px;
+      }
+
+      .hamburger span {
+        width: 25px;
+        height: 3px;
+        background-color: white;
+        transition: all 0.3s ease;
+        border-radius: 3px;
+      }
+
+      .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(8px, 8px);
+      }
+
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+      }
+
+      /* Botón flotante de WhatsApp */
+      .whatsapp-float {
+        position: fixed;
+        width: 60px;
+        height: 60px;
+        bottom: 30px;
+        right: 30px;
+        background-color: #25d366;
+        color: white;
+        border-radius: 50%;
+        text-align: center;
+        font-size: 30px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        z-index: 999;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        animation: pulse 2s infinite;
+      }
+
+      .whatsapp-float:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        50% {
+          box-shadow: 0 4px 20px rgba(37, 211, 102, 0.6);
+        }
+      }
+
+      /* Modal de Doctoralia */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1001;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        animation: fadeIn 0.3s ease;
+      }
+
+      .modal.active {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-content {
+        background-color: white;
+        padding: 2rem;
+        border-radius: 15px;
+        max-width: 500px;
+        width: 90%;
+        max-height: 90vh;
+        overflow-y: auto;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        animation: slideDown 0.3s ease;
+        position: relative;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes slideDown {
+        from {
+          transform: translateY(-50px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .close-modal {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        font-size: 28px;
+        font-weight: bold;
+        color: #aaa;
+        cursor: pointer;
+        transition: color 0.3s;
+      }
+
+      .close-modal:hover {
+        color: #333;
+      }
+
+      .modal-content h2 {
+        color: #3cb0c9;
+        margin-bottom: 1.5rem;
+      }
+
+      .modal-content p {
+        color: #666;
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+      }
+
+      .doctoralia-button {
+        display: inline-block;
+        background-color: #3cb0c9;
+        color: white;
+        padding: 1rem 2rem;
+        border-radius: 30px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        font-weight: 600;
+        box-shadow: 0 4px 15px rgba(60, 176, 201, 0.3);
+      }
+
+      .doctoralia-button:hover {
+        background-color: #2a8fa3;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(60, 176, 201, 0.4);
+      }
+
+      /* Hero Section - Full Screen */
+      .hero {
+        height: 100vh;
+        background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+          url("https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=2068")
+            center/cover no-repeat;
+        display: flex;
+        align-items: center;
+        padding: 0 2rem;
+        position: relative;
+      }
+
+      .hero-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        width: 100%;
+        color: white;
+      }
+
+      .hero-text {
+        max-width: 600px;
+      }
+
+      .hero h1 {
+        font-size: 4rem;
+        margin-bottom: 1.5rem;
+        animation: fadeInLeft 1s ease;
+        font-weight: bold;
+        line-height: 1.2;
+      }
+
+      .hero p {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+        animation: fadeInLeft 1.2s ease;
+        line-height: 1.6;
+      }
+
+      .cta-button {
+        background-color: #3cb0c9;
+        color: white;
+        padding: 1.2rem 3rem;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+        box-shadow: 0 5px 20px rgba(60, 176, 201, 0.4);
+        animation: fadeInLeft 1.4s ease;
+        font-weight: 600;
+      }
+
+      .cta-button:hover {
+        background-color: #2a8fa3;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(60, 176, 201, 0.5);
+      }
+
+      /* Main Content */
+      main {
+        max-width: 1200px;
+        margin: 3rem auto;
+        padding: 0 2rem;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin: 3rem 0;
+      }
+
+      .card {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 30px rgba(60, 176, 201, 0.2);
+      }
+
+      .card h3 {
+        color: #3cb0c9;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .card p {
+        color: #666;
+        line-height: 1.6;
+      }
+
+      /* Sección de Testimonios */
+      .testimonios {
+        background: white;
+        padding: 4rem 2rem;
+        border-radius: 15px;
+        margin: 3rem 0;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      }
+
+      .testimonios h2 {
+        text-align: center;
+        color: #3cb0c9;
+        font-size: 2.5rem;
+        margin-bottom: 3rem;
+      }
+
+      .testimonios-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .testimonio-card {
+        background: linear-gradient(135deg, #dcf2ff 0%, #ffffff 100%);
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .testimonio-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(60, 176, 201, 0.2);
+      }
+
+      .testimonio-card::before {
+        content: '"';
+        font-size: 4rem;
+        color: #3cb0c9;
+        opacity: 0.2;
+        position: absolute;
+        top: 10px;
+        left: 20px;
+        font-family: Georgia, serif;
+      }
+
+      .testimonio-text {
+        color: #666;
+        line-height: 1.8;
+        margin-bottom: 1.5rem;
+        font-style: italic;
+        position: relative;
+        z-index: 1;
+      }
+
+      .testimonio-autor {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .testimonio-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: #3cb0c9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 1.2rem;
+      }
+
+      .testimonio-info h4 {
+        color: #3cb0c9;
+        font-size: 1.1rem;
+        margin-bottom: 0.3rem;
+      }
+
+      .testimonio-estrellas {
+        color: #ffd700;
+        font-size: 1rem;
+      }
+
+      /* Footer */
+      footer {
+        background: #3cb0c9;
+        color: white;
+        padding: 3rem 2rem 2rem;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 3rem;
+        margin-bottom: 2rem;
+      }
+
+      .footer-section h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+        font-weight: 600;
+      }
+
+      /* Redes Sociales */
+      .social-links {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .social-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 50px;
+        height: 50px;
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 1.5rem;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+      }
+
+      .social-link:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Horarios */
+      .horarios-list {
+        list-style: none;
+      }
+
+      .horarios-list li {
+        padding: 0.75rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.95rem;
+      }
+
+      .horarios-list li:last-child {
+        border-bottom: none;
+      }
+
+      .dia {
+        font-weight: 600;
+      }
+
+      .contact-info {
+        margin-top: 1.5rem;
+      }
+
+      .contact-info p {
+        margin: 0.5rem 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      /* Formulario */
+      .contact-form input,
+      .contact-form textarea {
+        width: 100%;
+        padding: 0.875rem;
+        margin-bottom: 1rem;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 0.95rem;
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        transition: all 0.3s ease;
+      }
+
+      .contact-form input::placeholder,
+      .contact-form textarea::placeholder {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .contact-form input:focus,
+      .contact-form textarea:focus {
+        outline: none;
+        border-color: white;
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      .contact-form textarea {
+        min-height: 100px;
+        resize: vertical;
+      }
+
+      .contact-form button {
+        width: 100%;
+        padding: 1rem;
+        background: white;
+        color: #3cb0c9;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .contact-form button:hover {
+        background: #f0f0f0;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Copyright */
+      .copyright {
+        text-align: center;
+        padding-top: 2rem;
+        margin-top: 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        font-size: 0.9rem;
+      }
+
+      /* Animations */
+      @keyframes fadeInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .hamburger {
+          display: flex;
+        }
+
+        .menu {
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          background: #3cb0c9;
+          flex-direction: column;
+          gap: 0;
+          max-height: 0;
+          overflow: hidden;
+          transition: max-height 0.3s ease;
+        }
+
+        .menu.active {
+          max-height: 600px;
+        }
+
+        .menu > li {
+          width: 100%;
+          text-align: center;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .menu a {
+          display: block;
+          padding: 1rem;
+        }
+
+        .dropdown-menu {
+          position: static;
+          opacity: 1;
+          visibility: visible;
+          transform: none;
+          box-shadow: none;
+          background: rgba(0, 0, 0, 0.1);
+          margin: 0;
+          max-height: 0;
+          overflow: hidden;
+          transition: max-height 0.3s ease;
+        }
+
+        .dropdown.active .dropdown-menu {
+          max-height: 500px;
+        }
+
+        .dropdown-toggle::after {
+          content: " ▼";
+          transition: transform 0.3s ease;
+        }
+
+        .dropdown.active .dropdown-toggle::after {
+          transform: rotate(180deg);
+          display: inline-block;
+        }
+
+        .dropdown-menu a {
+          color: white;
+          padding: 0.8rem 2rem;
+        }
+
+        .dropdown-menu a:hover {
+          background-color: rgba(0, 0, 0, 0.1);
+          padding-left: 2.5rem;
+        }
+
+        .hero {
+          height: 100vh;
+          padding: 2rem 1rem;
+        }
+
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .hero p {
+          font-size: 1.2rem;
+        }
+
+        .cta-button {
+          padding: 1rem 2rem;
+          font-size: 1rem;
+        }
+
+        footer {
+          padding: 2rem 1.5rem 1.5rem;
+        }
+
+        .footer-container {
+          gap: 2rem;
+          grid-template-columns: 1fr;
+        }
+
+        .footer-section h3 {
+          font-size: 1.3rem;
+          margin-bottom: 1rem;
+        }
+
+        .social-links {
+          gap: 0.75rem;
+        }
+
+        .social-link {
+          width: 45px;
+          height: 45px;
+          font-size: 1.3rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="index.html" class="logo">
+          <img src="Imagenes/logo.png" alt="Logo de Dentima" class="logo-img" />
+        </a>
+
+        <div class="hamburger" onclick="toggleMenu()">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <ul class="menu">
+          <li><a href="#inicio" onclick="closeMenu()">Inicio</a></li>
+          <li class="dropdown">
+            <a
+              href="#servicios"
+              class="dropdown-toggle"
+              onclick="toggleDropdown(event)"
+              >Servicios</a
+            >
+          </li>
+          <li>
+            <a href="sobre-nosotros.html" onclick="closeMenu()"
+              >Sobre Nosotros</a
+            >
+          </li>
+          <li>
+            <a href="#" onclick="openModal(); closeMenu();">Agendar Cita</a>
+          </li>
+          <li><a href="#contacto" onclick="closeMenu()">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1>Tu Sonrisa es Nuestra Pasión</h1>
+          <p>
+            Especialistas en salud dental con tecnología de vanguardia y
+            atención personalizada para toda tu familia
+          </p>
+          <a href="#" onclick="openModal()" class="cta-button"
+            >Agenda tu Cita</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <section id="servicios">
+        <h2
+          style="
+            text-align: center;
+            color: #3cb0c9;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+          "
+        >
+          Nuestros Servicios
+        </h2>
+        <div class="cards">
+          <div class="card">
+            <h3>Ortodoncia</h3>
+            <p>
+              Ofrecemos tratamientos de ortodoncia personalizados para lograr
+              una sonrisa perfecta. Manejamos brackets, metálicos, estéticos y
+              alienadores.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Implantes Dentales</h3>
+            <p>
+              Recupera la funcionalidad y estética de tu sonrisa con nuestros
+              tratamientos de implantes dentales. Contamos con tecnología de
+              vanguardia y profesionales altamente cualificados.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Endodoncia</h3>
+            <p>
+              Nuestros especialistas en endodoncia realizan tratamientos de
+              conductos con precisión y cuidado, brindando alivio a los
+              pacientes que sufren de dolor dental intenso.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Estética Dental & Diseño de Sonrisa</h3>
+            <p>
+              Mejora la apariencia de tu sonrisa con nuestros tratamientos de
+              estética dental. Desde blanqueamiento hasta carillas, te ayudamos
+              a alcanzar la sonrisa que siempre has deseado.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Rehabilitación oral</h3>
+            <p>Coronas, prótesis y puentes</p>
+          </div>
+          <div class="card">
+            <h3>Cirugía Maxilofacial</h3>
+            <p>
+              Contamos con Doctores Maxilofaciales, encargados de realizar
+              cirugías mas complejas para el bienestar de tus dientes
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección de Testimonios -->
+      <section class="testimonios">
+        <h2>Lo Que Dicen Nuestros Pacientes</h2>
+        <div class="testimonios-grid">
+          <div class="testimonio-card">
+            <p class="testimonio-text">
+              "Excelente ortodoncista y profesional, súper buen trato"
+            </p>
+            <div class="testimonio-autor">
+              <div class="testimonio-avatar">MG</div>
+              <div class="testimonio-info">
+                <h4>Marisol Gurrola</h4>
+                <div class="testimonio-estrellas">★★★★★</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonio-card">
+            <p class="testimonio-text">
+              "La doctora es una excelente profesional dispuesta a resolver
+              todas sus dudas con un trato muy amable."
+            </p>
+            <div class="testimonio-autor">
+              <div class="testimonio-avatar">OF</div>
+              <div class="testimonio-info">
+                <h4>Ortodoncia Faz</h4>
+                <div class="testimonio-estrellas">★★★★★</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonio-card">
+            <p class="testimonio-text">
+              "Excelente atención y resultados. Estoy muy satisfecha con mi
+              tratamiento de ortodoncia. ¡Recomendaría Dentima Especialistas a
+              todos mis amigos y familiares!"
+            </p>
+            <div class="testimonio-autor">
+              <div class="testimonio-avatar">NR</div>
+              <div class="testimonio-info">
+                <h4>Nereo Ríos</h4>
+                <div class="testimonio-estrellas">★★★★★</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonio-card">
+            <p class="testimonio-text">
+              "El equipo de Dentima Especialistas me hizo sentir cómodo durante
+              mi Tratamiento. Son profesionales excepcionales y se preocupan
+              genuinamente por sus pacientes."
+            </p>
+            <div class="testimonio-autor">
+              <div class="testimonio-avatar">BV</div>
+              <div class="testimonio-info">
+                <h4>Bryan de la Vega</h4>
+                <div class="testimonio-estrellas">★★★★★</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonio-card">
+            <p class="testimonio-text">
+              "Gracias a Dentima Especialistas recuperé mi sonrisa, ahora sonrío
+              con confianza y tengo más seguridad"
+            </p>
+            <div class="testimonio-autor">
+              <div class="testimonio-avatar">KA</div>
+              <div class="testimonio-info">
+                <h4>Karimns Albores</h4>
+                <div class="testimonio-estrellas">★★★★★</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonio-card">
+            <p class="testimonio-text">
+              "Excelente servicio y atención personalizada. Me siento muy
+              satisfecho con los resultados."
+            </p>
+            <div class="testimonio-autor">
+              <div class="testimonio-avatar">LV</div>
+              <div class="testimonio-info">
+                <h4>Luis Valenzuela</h4>
+                <div class="testimonio-estrellas">★★★★★</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="ubicacion"
+        style="
+          background: white;
+          padding: 3rem;
+          border-radius: 15px;
+          margin: 3rem 0;
+          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        "
+      >
+        <h2 style="color: #3cb0c9; font-size: 2.5rem; margin-bottom: 1.5rem">
+          Nuestra Ubicación
+        </h2>
+        <p
+          style="
+            color: #666;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+          "
+        >
+          En Dentima Especialistas, somos un equipo apasionado de profesionales
+          dedicados a ofrecer la mejor atención dental. Con años de experiencia
+          y tecnología de vanguardia, nos especializamos en transformar sonrisas
+          y mejorar la salud bucal de nuestros pacientes con tratamientos
+          personalizados y de alta calidad.
+        </p>
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3596.056524538861!2d-100.35599222491848!3d25.669420912412747!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8662bdff1cc5cc59%3A0x7471e11de045f4ae!2sCentro%20M%C3%A9dico%20AVE!5e0!3m2!1ses-419!2smx!4v1759641660657!5m2!1ses-419!2smx"
+          width="100%"
+          height="450"
+          style="border: 0; border-radius: 10px"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </section>
+    </main>
+
+    <footer id="contacto">
+      <div class="footer-container">
+        <!-- Sección 1: Redes Sociales -->
+        <div class="footer-section">
+          <h3>Síguenos</h3>
+          <div class="social-links">
+            <a
+              href="https://www.facebook.com/profile.php?id=100044346382080"
+              target="_blank"
+              class="social-link"
+              title="Facebook"
+            >
+              <svg
+                width="24"
+                height="24"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://www.instagram.com/dentima_especialistas/"
+              target="_blank"
+              class="social-link"
+              title="Instagram"
+            >
+              <svg
+                width="24"
+                height="24"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://wa.me/528118277556"
+              target="_blank"
+              class="social-link"
+              title="WhatsApp"
+            >
+              <svg
+                width="24"
+                height="24"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Sección 2: Horarios -->
+        <div class="footer-section">
+          <h3>Horarios</h3>
+          <ul class="horarios-list">
+            <li>
+              <span class="dia">Lunes - Viernes</span>
+              <span class="hora">10:00 - 18:00</span>
+            </li>
+            <li>
+              <span class="dia">Sábado</span>
+              <span class="hora">10:00 - 13:00</span>
+            </li>
+            <li>
+              <span class="dia">Domingo</span>
+              <span class="hora">Cerrado</span>
+            </li>
+          </ul>
+          <div class="contact-info">
+            <h3>*Consulta con cita previa*</h3>
+            <p>📞 +52 81-1827-7557</p>
+            <p>✉️ dra.magalygarcia@outlook.com</p>
+          </div>
+        </div>
+
+        <!-- Sección 3: Formulario de Contacto -->
+        <div class="footer-section">
+          <h3>Envía un Mensaje</h3>
+          <form
+            action="https://formsubmit.co/dra.magalygarcia@outlook.com"
+            method="POST"
+            class="contact-form"
+          >
+            <input type="text" name="nombre" placeholder="Tu nombre" required />
+            <input
+              type="email"
+              name="email"
+              placeholder="Tu correo electrónico"
+              required
+            />
+            <input
+              type="telefono"
+              name="telefono"
+              placeholder="Tu numero de telefono"
+              required
+            />
+            <textarea
+              name="mensaje"
+              placeholder="Escribe tu mensaje..."
+              required
+            ></textarea>
+            <input
+              type="hidden"
+              name="_next"
+              value="https://tusitio.com/gracias.html"
+            />
+            <input type="hidden" name="_captcha" value="false" />
+            <button type="submit">Enviar</button>
+          </form>
+        </div>
+      </div>
+
+      <p class="copyright">
+        © 2025 Dentima Especialistas. Todos los derechos reservados.
+      </p>
+    </footer>
+
+    <!-- Botón flotante de WhatsApp -->
+    <a
+      href="https://wa.me/528118277556?text=Hola,%20me%20gustaría%20agendar%20una%20cita"
+      class="whatsapp-float"
+      target="_blank"
+      title="Contáctanos por WhatsApp"
+    >
+      <svg width="30" height="30" fill="currentColor" viewBox="0 0 24 24">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
+        />
+      </svg>
+    </a>
+
+    <!-- Modal de Doctoralia -->
+    <div id="modalDoctoralia" class="modal">
+      <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <h2>Agenda tu Cita</h2>
+        <p>
+          Para programar tu consulta, serás redirigido a nuestra página de
+          Doctoralia donde podrás:
+        </p>
+        <ul style="color: #666; margin-bottom: 1.5rem; line-height: 2">
+          <li>✓ Seleccionar fecha y hora disponible</li>
+          <li>✓ Elegir modalidad (presencial o videoconsulta)</li>
+          <li>✓ Confirmar tu cita al instante</li>
+        </ul>
+        <p style="font-size: 0.95rem; color: #888; margin-bottom: 1.5rem">
+          Es rápido, seguro y sin compromiso.
+        </p>
+        <a
+          href="https://www.doctoralia.com.mx/magaly-guadalupe-garcia-martinez/dentista-odontologo/nuevo-leon#addresses-section"
+          target="_blank"
+          class="doctoralia-button"
+        >
+          Ir a Doctoralia
+        </a>
+      </div>
+    </div>
+
+    <script>
+      function toggleMenu() {
+        const menu = document.querySelector(".menu");
+        const hamburger = document.querySelector(".hamburger");
+        menu.classList.toggle("active");
+        hamburger.classList.toggle("active");
+      }
+
+      function closeMenu() {
+        const menu = document.querySelector(".menu");
+        const hamburger = document.querySelector(".hamburger");
+        const dropdowns = document.querySelectorAll(".dropdown");
+
+        if (window.innerWidth <= 768) {
+          menu.classList.remove("active");
+          hamburger.classList.remove("active");
+          dropdowns.forEach((dropdown) => dropdown.classList.remove("active"));
+        }
+      }
+
+      function toggleDropdown(event) {
+        if (window.innerWidth <= 768) {
+          event.preventDefault();
+          const dropdown = event.target.closest(".dropdown");
+          dropdown.classList.toggle("active");
+        }
+      }
+
+      function openModal() {
+        document.getElementById("modalDoctoralia").classList.add("active");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        document.getElementById("modalDoctoralia").classList.remove("active");
+        document.body.style.overflow = "auto";
+      }
+
+      // Cerrar modal al hacer clic fuera del contenido
+      window.onclick = function (event) {
+        const modal = document.getElementById("modalDoctoralia");
+        if (event.target === modal) {
+          closeModal();
+        }
+      };
+
+      // Cerrar modal con tecla ESC
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          closeModal();
+        }
+      });
+    </script>
+  </body>
+</html>
